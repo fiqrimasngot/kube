@@ -3,7 +3,7 @@
   extends: ["github>home-operations/renovate-presets#12.0.0"],
   automerge: true,
   automergeType: "pr",
-  platformAutomerge: false,
+  platformAutomerge: true,
   timezone: "Asia/Kuala_Lumpur",
   schedule: ["before 5am"],
   lockFileMaintenance: {
