@@ -4,6 +4,7 @@
   automerge: true,
   automergeType: "pr",
   platformAutomerge: true,
+  rebaseWhen: "behind-base-branch",
   timezone: "Asia/Kuala_Lumpur",
   schedule: ["before 5am"],
   lockFileMaintenance: {
