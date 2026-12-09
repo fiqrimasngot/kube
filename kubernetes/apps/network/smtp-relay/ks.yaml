@@ -5,6 +5,8 @@ kind: Kustomization
 metadata:
   name: &app smtp-relay
 spec:
+  decryption:
+    provider: sops
   targetNamespace: network
   postBuild:
     substituteFrom:
