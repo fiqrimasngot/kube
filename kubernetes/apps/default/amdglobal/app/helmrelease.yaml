@@ -26,7 +26,7 @@ spec:
           web:
             image:
               repository: harbor.fiqriha.kim/amdglobal/amdglobal-web
-              tag: build-77744c317e0bc74a1287b35b0e8c5065d43c0638@sha256:44cd912b8bb9f22f092ca5eb78b55148ba029bb87ff03470cefd1be036310423
+              tag: build-e78e3ca4243b5d0c6d30cfca29544f5545337445@sha256:6d0c4a628eb767932b86f10dbdae3b7d703de1b2e6d9c4161f9a36aa2575abc4
             securityContext:
               allowPrivilegeEscalation: false
               readOnlyRootFilesystem: true

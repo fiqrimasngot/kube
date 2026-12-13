@@ -33,7 +33,7 @@ spec:
           api:
             image:
               repository: harbor.fiqriha.kim/library/study-planner-api
-              tag: build-fe16ec7b32626a5ffb4708dbc1dfcda5acac0488@sha256:0dc052112876a01186bd0838a6dcfae5f0d92ab50e79798ddbce24195deee470
+              tag: build-39cfb2a56846c605d2c37027d4a97b5fdb2f9195@sha256:5d07df9d4a5bc5bfae1a6dd6716d0b3e928d7df87870c9297459accdbcd193f3
             env:
               BIND_HOST: 0.0.0.0
               DB_HOST:
@@ -73,7 +73,7 @@ spec:
           web:
             image:
               repository: harbor.fiqriha.kim/library/study-planner-web
-              tag: build-fe16ec7b32626a5ffb4708dbc1dfcda5acac0488@sha256:fd3e0fa570fa082c12c1f092d1744da005e32777b6fb8934807f6c38c56be6e3
+              tag: build-39cfb2a56846c605d2c37027d4a97b5fdb2f9195@sha256:3b2da90a35ed5fb64cbc35b942ce534c75fb6f498757e719f3662d00fc75ca42
             securityContext:
               allowPrivilegeEscalation: false
               readOnlyRootFilesystem: true
