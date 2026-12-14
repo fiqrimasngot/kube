@@ -27,7 +27,7 @@ spec:
           app:
             image: &image
               repository: ghcr.io/plastic-labs/honcho
-              tag: latest@sha256:1d7c4ed6122ab5f896bf5b4b7147388aeab8ca9ab10adad5ddd6c5c0489f9937
+              tag: latest@sha256:46d0087c8dd89abd74961d45918330e5c3aaf32f9fa9dfe8e8ea98882bb849ba
             command:
               - /bin/sh
               - docker/entrypoint.sh
