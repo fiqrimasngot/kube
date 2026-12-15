@@ -47,6 +47,18 @@ class RetryNetworkTests(unittest.TestCase):
         self.assertEqual(result.returncode, 7)
         self.assertEqual(attempts, 3)
 
+    def test_ghcr_manifest_timeout(self):
+        message = ('resolve 0.17.0: Head "https://ghcr.io/v2/home-operations/'
+                   'charts-mirror/volsync/manifests/0.17.0": context deadline exceeded')
+        for failures, status, attempts in [(1, 0, 2), (5, 7, 3)]:
+            with self.subTest(failures=failures):
+                result, count = self.run_command(failures, message)
+                self.assertEqual((result.returncode, count), (status, attempts))
+
+    def test_unrelated_deadline_is_not_retried(self):
+        result, count = self.run_command(5, 'validation: context deadline exceeded')
+        self.assertEqual((result.returncode, count), (7, 1))
+
     def test_validation_error_is_not_retried(self):
         result, attempts = self.run_command(10, "schema validation failed")
         self.assertEqual(result.returncode, 7)

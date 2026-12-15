@@ -17,9 +17,13 @@ for attempt in 1 2 3; do
     if (( status == 0 )); then
         exit 0
     fi
-    if (( attempt == 3 )) || ! grep -Fq 'tls: first record does not look like a TLS handshake' "$log"; then
+    if (( attempt == 3 )); then
         exit "$status"
     fi
-    printf '::warning::Transient TLS download failure; retrying (%s/3).\n' "$((attempt + 1))"
+    if ! grep -Fq 'tls: first record does not look like a TLS handshake' "$log" &&
+       ! grep -Eiq '(HEAD|GET) "https://ghcr\.io/v2/[^" ]+/manifests/[^" ]+": context deadline exceeded' "$log"; then
+        exit "$status"
+    fi
+    printf '::warning::Transient download failure; retrying (%s/3).\n' "$((attempt + 1))"
     sleep "${NETWORK_RETRY_DELAY:-10}"
 done
