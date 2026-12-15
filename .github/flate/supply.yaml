@@ -16,7 +16,6 @@ metadata:
 stringData:
   SECRET_DOMAIN: example.invalid
   SECRET_NFS_SVC: 192.0.2.1
-  SECRET_DOMAIN: ghost.example.invalid
 ---
 apiVersion: v1
 kind: Secret
