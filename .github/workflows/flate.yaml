@@ -49,7 +49,7 @@ jobs:
       - name: Run Flate
         id: flate
         run: |
-          flate test all --supply .github/flate/supply.yaml -p ./kubernetes/flux/cluster
+          env -u FLATE_BASE flate test all --supply .github/flate/supply.yaml -p ./kubernetes/flux/cluster
           # Exercise the supplied NFS value even when this PR changes only CI files.
           env -u FLATE_BASE flate build hr paperless -n default --supply .github/flate/supply.yaml -p ./kubernetes/flux/cluster > /dev/null
 
