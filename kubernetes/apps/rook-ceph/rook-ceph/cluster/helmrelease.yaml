@@ -35,7 +35,7 @@ spec:
     # above the version that has already touched the data plane.
     cephImage:
       repository: quay.io/ceph/ceph
-      tag: v21.2.0
+      tag: v21.2.1
     route:
       dashboard:
         host:
