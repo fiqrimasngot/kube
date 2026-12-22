@@ -18,6 +18,15 @@
   },
   packageRules: [
     {
+      description: "Keep Immich on v3 until PostgreSQL has VectorChord 0.4 or newer",
+      matchPackageNames: [
+        "immich-app/immich",
+        "ghcr.io/immich-app/immich-server",
+        "ghcr.io/immich-app/immich-machine-learning",
+      ],
+      allowedVersions: "/^v?3[.]/",
+    },
+    {
       description: "GitHub Actions Group",
       matchManagers: ["github-actions"],
       groupName: "github-actions",
