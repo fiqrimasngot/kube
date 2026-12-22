@@ -21,6 +21,8 @@ spec:
   values:
     controllers:
       mealie-mcp:
+        annotations:
+          reloader.stakater.com/auto: "true"
         replicas: 1
         containers:
           app:
@@ -31,21 +33,29 @@ spec:
             args:
               - >-
                 apt-get update -qq && apt-get install -y -qq --no-install-recommends git
-                >/dev/null && exec uvx --from git+https://github.com/rldiao/mealie-mcp-server
+                >/dev/null && exec uvx --from git+https://github.com/rldiao/mealie-mcp-server@35b629f473268ad02044d12e54962c33808b4e6e
                 mealie-mcp-server
             env:
               MEALIE_BASE_URL: http://mealie.default.svc.cluster.local:9000
               MEALIE_API_KEY:
                 valueFrom:
                   secretKeyRef:
-                    name: cluster-secrets
-                    key: MEALIE_API
+                    name: mealie-mcp
+                    key: MEALIE_API_KEY
               MCP_TRANSPORT: streamable-http
               MCP_HOST: 0.0.0.0
               MCP_PORT: "8765"
             ports:
               - containerPort: 8765
                 name: http
+            probes:
+              readiness:
+                enabled: true
+                custom: true
+                spec:
+                  tcpSocket:
+                    port: http
+                  periodSeconds: 5
             resources:
               requests:
                 cpu: 25m
